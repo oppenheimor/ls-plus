@@ -1,0 +1,59 @@
+[package]
+name = "ls-plus"
+version = "0.0.1"
+edition = "2021"
+authors = ["paulchess <paulchess@example.com>"]
+description = "Enhanced ls command with modern features - supports both cargo and npm installation"
+license = "MIT"
+repository = "https://github.com/oppenheimor/ls-plus"
+homepage = "https://github.com/oppenheimor/ls-plus"
+documentation = "https://docs.rs/ls-plus"
+readme = "README.md"
+keywords = ["cli", "ls", "directory", "filesystem"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+# CLI parsing
+clap = { version = "4.4", features = ["derive", "cargo"] }
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+
+# Async runtime
+tokio = { version = "1.0", features = ["full"] }
+
+# Terminal/UI
+crossterm = "0.27"
+console = "0.15"
+
+# File system operations
+walkdir = "2.4"
+
+# Date/time handling
+chrono = { version = "0.4", features = ["serde"] }
+
+# Icons and styling
+unicode-width = "0.1"
+
+# Configuration
+dirs = "5.0"
+
+[dev-dependencies]
+# Testing framework
+tokio-test = "0.4"
+tempfile = "3.8"
+assert_cmd = "2.0"
+predicates = "3.0"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
